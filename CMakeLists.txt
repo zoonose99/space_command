@@ -36,6 +36,7 @@ add_library(space_command_core
     src/command_processor.cpp
     src/component_schema.cpp
     src/console.cpp
+    src/console_command_queue.cpp
     src/electrical_network_solver.cpp
     src/fission_solver.cpp
     src/node_registry.cpp
