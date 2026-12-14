@@ -58,25 +58,6 @@ bool is_quit_command(std::string_view input) {
             tokens[1] == "quit");
 }
 
-void print_live_telemetry(const space_command::Ship& ship) {
-    const auto telemetry = ship.telemetry();
-    const auto previous_flags = std::cout.flags();
-    const auto previous_precision = std::cout.precision();
-    std::cout << "\n[t=" << ship.elapsed_seconds() << "s] "
-              << "shield=" << ship.shield_charge() << "% | "
-              << "hull=" << telemetry.hull_integrity_percent << "% | "
-              << "life_support="
-              << telemetry.life_support_environment_percent << "% | "
-              << "contacts=" << telemetry.detected_target_count << " | "
-              << "weapons=" << telemetry.weapon_charge_percent << "% | "
-              << "generation=" << telemetry.generator_output_power_w / 1.0e6
-              << " MW | bus=" << telemetry.bus_voltage_volts << " V | "
-              << "fuel=" << telemetry.fuel_mass_kg << " kg | "
-              << "thermal=" << telemetry.thermal_energy_j << " J\n";
-    std::cout.flags(previous_flags);
-    std::cout.precision(previous_precision);
-}
-
 } // namespace
 
 int main() {
@@ -90,7 +71,7 @@ int main() {
     std::cout << "SPACE COMMAND - Starship systems terminal\n"
               << "Simulation runs automatically; use 'ship pause' and 'ship resume' to control it.\n"
               << "Commands queue in order for the next tick; paused commands run immediately.\n"
-              << "Live telemetry updates every simulated second. Type 'help' for console tiers.\n"
+              << "Use 'ship status' or 'ship thermal' for telemetry. Type 'help' for console tiers.\n"
               << "> " << std::flush;
 
     std::thread input_thread(read_console_input, std::ref(input));
@@ -180,18 +161,18 @@ int main() {
             break;
         }
 
+        bool show_prompt = !ready_commands.empty();
         if (tick_due && console.simulation_running() &&
             !simulation_state_changed) {
             std::string_view error;
             if (!ship.advance(1, error)) {
                 console.pause_simulation();
                 std::cout << "\nSimulation paused: " << error << '\n';
-            } else {
-                print_live_telemetry(ship);
+                show_prompt = true;
             }
             next_step = Clock::now() + step_interval;
         }
-        if (!ready_commands.empty() || tick_due) {
+        if (show_prompt) {
             std::cout << "> " << std::flush;
         }
     }

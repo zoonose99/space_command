@@ -41,7 +41,7 @@ Documented C++ comments can use `\help_id{...}`, `\wiki_category`, `\usage`, and
 - `ship start <engine-address>` and `ship stop <engine-address>` request propulsion-engine startup or shutdown.
 - `ship throttle <engine-address> <percent>` sets engine throttle from 0 to 100.
 - `ship inspect <engine-address>` displays addressed engine state, thrust, condition, propellant, and heat.
-- `ship pause` and `ship resume` control automatic simulation stepping. The simulation advances once per second and prints live telemetry.
+- `ship pause` and `ship resume` control automatic simulation stepping. The simulation advances once per second; use `ship status` and `ship thermal` to request telemetry without periodic output interrupting command entry.
 - While the simulation is running, submitted commands are queued in order and execute before the next automatic tick. While paused, commands execute immediately. `quit` exits immediately and cancels any queued commands.
 - `ship tick <seconds>` advances additional simulation time in fixed 1-second steps (1-3600 per command).
 - `admin help` lists developer commands. `admin ships` lists known ship addresses; `admin target add <id>` adds a simplified hostile target ship such as `ship.raider`; `admin entities ship.main` displays the entity hierarchy and branches.
