@@ -1,0 +1,6 @@
+/build/
+/docs/generated/
+/cmake-build-*/
+*.o
+*.obj
+*.exe
